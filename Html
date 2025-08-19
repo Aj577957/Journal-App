@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Journal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>💰 Habit Journal</h1>
+    <nav>
+      <button data-tab="today">📅 Today</button>
+      <button data-tab="weekly">🗓 Weekly Review</button>
+      <button data-tab="progress">📊 Progress</button>
+      <button data-tab="settings">⚙ Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Today Tab -->
+    <section id="today" class="tab active">
+      <h2>Today</h2>
+      <p id="impl-intention"></p>
+      <label>Behavior: <input id="behavior" /></label><br />
+      <label>Time: <input id="time" /></label><br />
+      <label>Location: <input id="location" /></label><br />
+      <label>2-min Version: <input id="small-version" /></label><br />
+      <label>Morning Done: <input type="checkbox" id="morning" /></label><br />
+      <label>Evening Done: <input type="checkbox" id="evening" /></label><br />
+      <label>Offers Sent: <input type="number" id="offers" /></label><br />
+      <label>People Reached: <input type="number" id="people" /></label><br />
+      <label>Deep Work Hours: <input type="number" id="hours" /></label><br />
+      <label>Earnings ($): <input type="number" id="earnings" /></label><br />
+      <textarea id="notes" placeholder="Notes..."></textarea><br />
+      <button onclick="saveToday()">💾 Save Today</button>
+    </section>
+
+    <!-- Weekly Review -->
+    <section id="weekly" class="tab">
+      <h2>Weekly Review</h2>
+      <div id="weekly-summary"></div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="tab">
+      <h2>Progress</h2>
+      <p>Monthly Earnings: $<span id="monthly-earnings">0</span> / <span id="target">1000</span></p>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <p>Streak: <span id="streak">0</span> days</p>
+      <div id="milestones"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="tab">
+      <h2>Settings</h2>
+      <label>Identity Statement: <input id="identity" /></label><br />
+      <label>Default Behavior: <input id="def-behavior" /></label><br />
+      <label>Default Time: <input id="def-time" /></label><br />
+      <label>Default Location: <input id="def-location" /></label><br />
+      <label>Monthly Target: <input type="number" id="def-target" value="1000" /></label><br />
+      <button onclick="saveSettings()">💾 Save Settings</button><br /><br />
+      <button onclick="exportData()">⬇ Export Data</button>
+      <input type="file" id="importFile" onchange="importData(event)" />
+    </section>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
